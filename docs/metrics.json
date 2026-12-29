@@ -1,0 +1,103 @@
+{
+  "test_images": 624,
+  "test_patients": 427,
+  "auc": 0.9837606837606837,
+  "auc_ci95": [
+    0.974,
+    0.9914
+  ],
+  "decision_images": 308,
+  "decision_patients": 214,
+  "decisions": {
+    "accuracy": 0.9448051948051948,
+    "sensitivity": 0.9736842105263158,
+    "specificity": 0.8983050847457628,
+    "accuracy_ci95": [
+      0.9161,
+      0.969
+    ],
+    "sensitivity_ci95": [
+      0.9474,
+      0.9944
+    ],
+    "specificity_ci95": [
+      0.8421,
+      0.9483
+    ],
+    "brier": 0.04296463805671079,
+    "expected_calibration_error": 0.03214101047226344,
+    "with_abstention": {
+      "answered": 0.8181818181818182,
+      "uncertain": 0.18181818181818182,
+      "rejected_as_unusual": 0.0,
+      "accuracy": 0.9920634920634921,
+      "sensitivity": 0.9940119760479041,
+      "specificity": 0.9882352941176471,
+      "pneumonia_answered_as_normal": 1,
+      "normal_answered_as_pneumonia": 1
+    }
+  },
+  "decisions_before_recalibration": {
+    "accuracy": 0.8474025974025974,
+    "sensitivity": 0.9947368421052631,
+    "specificity": 0.6101694915254237,
+    "accuracy_ci95": [
+      0.8007,
+      0.89
+    ],
+    "sensitivity_ci95": [
+      0.9813,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.5267,
+      0.6907
+    ],
+    "brier": 0.12920132595458592,
+    "expected_calibration_error": 0.15505080035882235,
+    "with_abstention": {
+      "answered": 0.8506493506493507,
+      "uncertain": 0.14935064935064934,
+      "rejected_as_unusual": 0.0,
+      "accuracy": 0.8893129770992366,
+      "sensitivity": 0.9947368421052631,
+      "specificity": 0.6111111111111112,
+      "pneumonia_answered_as_normal": 1,
+      "normal_answered_as_pneumonia": 28
+    }
+  },
+  "robustness_auc": {
+    "rotated 8 degrees": 0.97922419460881,
+    "heavy JPEG compression (q20)": 0.9762436993206224,
+    "half resolution": 0.983683979837826,
+    "darker, low contrast": 0.9837606837606838,
+    "noise (sd 12)": 0.9558623712469866,
+    "centre blanked, borders only": 0.8063883410037256
+  },
+  "shortcut_auc_image_size_only": 0.9035064650449266,
+  "baseline_2023_retrained": {
+    "auc": 0.9453758492220031,
+    "auc_ci95": [
+      0.9248,
+      0.9641
+    ],
+    "decisions": {
+      "accuracy": 0.9058441558441559,
+      "sensitivity": 0.9473684210526315,
+      "specificity": 0.8389830508474576
+    },
+    "decisions_before_recalibration": {
+      "accuracy": 0.7922077922077922,
+      "sensitivity": 0.9894736842105263,
+      "specificity": 0.47457627118644063
+    }
+  },
+  "auc_gain_ci95": [
+    0.0242,
+    0.0558
+  ],
+  "non_xray_photos_rejected": {
+    "colour": 0.995,
+    "converted_to_greyscale": 0.9025
+  }
+}

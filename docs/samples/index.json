@@ -1,0 +1,22 @@
+[
+  {
+    "file": "1.jpg",
+    "source": "NORMAL/NORMAL2-IM-0330-0001.jpeg",
+    "truth": "normal"
+  },
+  {
+    "file": "2.jpg",
+    "source": "PNEUMONIA/person118_bacteria_559.jpeg",
+    "truth": "pneumonia"
+  },
+  {
+    "file": "3.jpg",
+    "source": "NORMAL/IM-0010-0001.jpeg",
+    "truth": "normal"
+  },
+  {
+    "file": "4.jpg",
+    "source": "PNEUMONIA/person38_virus_83.jpeg",
+    "truth": "pneumonia"
+  }
+]

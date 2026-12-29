@@ -1,0 +1,55 @@
+@font-face{font-family:Schibsted;src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Readex;src:url(fonts/readex-ar.woff2) format("woff2");font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+:root{--room:#0a141b;--film:#04090d;--panel:#13222c;--line:#2b414e;--ink:#eaf2f5;--soft:#a9bfca;--ok:#46d39a;--alert:#ff9c4a;--wait:#e6d36a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--room);color:var(--ink);font:17px/1.6 Schibsted,Readex,system-ui,sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}
+header,main,footer{width:min(1120px,100% - 32px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.name{font-weight:750}
+nav{display:flex;gap:18px;align-items:center}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+#lang{background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px}
+:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+.intro{padding:28px 0 32px;display:grid;gap:14px}
+h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:17em;text-wrap:balance}
+[dir=rtl] h1{letter-spacing:0;line-height:1.35}
+.intro p{max-width:42em;color:var(--soft)}
+.intro .warn{color:var(--ink);border-inline-start:4px solid var(--alert);padding-inline-start:14px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.film{background:var(--film);border:1px solid var(--line);border-radius:10px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;color:var(--soft)}
+.film.over{border-color:var(--ok)}
+#view{width:100%;height:100%;display:block}
+.range{display:grid;gap:4px;margin-top:14px;color:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--alert);min-height:32px}
+.panel{display:grid;gap:18px}
+.answer{background:var(--panel);border-radius:10px;padding:22px;min-height:212px;display:grid;align-content:start;gap:10px}
+.answer h2{font-size:27px;line-height:1.25;font-weight:750}
+.answer p{color:var(--soft)}
+[data-label=pneumonia_pattern] h2{color:var(--alert)}
+[data-label=no_pneumonia_pattern] h2{color:var(--ok)}
+[data-label=uncertain] h2,[data-label=rejected] h2{color:var(--wait)}
+.track{position:relative;height:10px;border-radius:5px;background:var(--line);margin-top:8px}
+#band{position:absolute;inset-block:0;background:var(--wait);opacity:.45}
+#pin{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-top:8px}
+h3{font-size:17px;font-weight:650}
+.samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.samples button{padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--film);aspect-ratio:1}
+.samples button[aria-pressed=true]{border-color:var(--ink)}
+.samples img{width:100%;height:100%;object-fit:cover;display:block}
+.open{position:relative;display:grid;place-items:center;min-height:52px;border-radius:8px;background:var(--ok);color:#04150e;font-weight:700;cursor:pointer}
+.open input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.open:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.facts{margin-top:56px;padding-top:32px;border-top:1px solid var(--line);display:grid;gap:18px}
+.facts h2{font-size:26px;line-height:1.25}
+.facts>p{color:var(--soft);max-width:44em}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+dt{color:var(--soft)}
+dd{font-size:32px;font-weight:750;line-height:1.3}
+dd small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+footer{padding:40px 0 48px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.work,dl{grid-template-columns:minmax(0,1fr)}.intro{padding-top:12px}}
+.mid{color:var(--wait)}

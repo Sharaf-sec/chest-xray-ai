@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt scikit-learn
+      - run: ruff check .
+      - run: pytest -q
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t chest-xray-ai .
+      - run: |
+          docker run -d --name api -p 8000:8000 -e XRAY_API_KEY=ci-only-key-not-a-secret-1234 chest-xray-ai
+          for i in $(seq 20); do curl -fs localhost:8000/healthz && exit 0; sleep 1; done
+          docker logs api; exit 1

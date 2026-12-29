@@ -1,0 +1,10 @@
+data/
+runs/
+__pycache__/
+.venv/
+venv/
+.env
+*.h5
+reports/test_scores.npz
+.pytest_cache/
+.ruff_cache/
